@@ -20,7 +20,9 @@ jobs:
     name: Signed
     runs-on: ubuntu-latest
     steps:
+      # v2.6.1 locks every closed PR. Keep unmerged PRs open to discussion.
       - uses: contributor-assistant/github-action@v2.6.1
+        if: github.event.action != 'closed' || github.event.pull_request.merged == true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_SIGNATURES_TOKEN }}
